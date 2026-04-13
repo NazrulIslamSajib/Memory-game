@@ -1,0 +1,200 @@
+<html>
+      
+    <head>
+              <style>
+                  #cointainer{
+                    width:5px;
+                    height:5px;
+                    background-color:rgb(135, 124, 124); 
+                    border:rgba(16, 16, 16, 0.854) solid; 
+                    border-radius:4px; 
+                    display:grid;
+                    /*grid-template-columns:1fr 1fr 1fr 1fr 1fr;*/
+                    grid-template-columns: repeat(7, 1fr);
+                    grid-template-rows: repeat(4, 1fr); 
+                    margin:40 240px;
+                  }  
+                  img{
+                     width:100px;
+                     height:100px;
+                  }
+              </style>
+    </head> 
+    <body>
+        <div id="cointainer"> 
+                <button id="box1" onclick="picInput(this)">
+                      <img  id="b1" src="img/pic.png">
+                </button> 
+                <button id="box2" onclick="picInput(this)">
+                     <img  id="b2" src="img/pic.png">
+                </button>  
+                <button id="box3" onclick="picInput(this)">
+                      <img  id="b3" src="img/pic.png">
+                </button> 
+                <button id="box4" onclick="picInput(this)">
+                     <img  id="b4" src="img/pic.png">
+                </button>
+                 <button id="box5" onclick="picInput(this)">
+                      <img  id="b5" src="img/pic.png">
+                </button> 
+                <button id="box6" onclick="picInput(this)">
+                     <img  id="b6" src="img/pic.png">
+                </button>  
+                <button id="box7" onclick="picInput(this)">
+                      <img  id="b7" src="img/pic.png">
+                </button> 
+                <button id="box8" onclick="picInput(this)">
+                     <img  id="b8" src="img/pic.png">
+                </button>
+               <button id="box9" onclick="picInput(this)">
+                      <img  id="b9" src="img/pic.png">
+                </button> 
+                <button id="box10" onclick="picInput(this)">
+                     <img  id="b10" src="img/pic.png">
+                </button>  
+               <button id="box11" onclick="picInput(this)">
+                      <img  id="b11" src="img/pic.png">
+                </button> 
+                <button id="box12" onclick="picInput(this)">
+                     <img  id="b12" src="img/pic.png">
+                </button>  
+                <button id="box13" onclick="picInput(this)">
+                      <img  id="b13" src="img/pic.png">
+                </button> 
+                <button id="box14" onclick="picInput(this)">
+                     <img  id="b14" src="img/pic.png">
+                </button>
+                 <button id="box15" onclick="picInput(this)">
+                      <img  id="b15" src="img/pic.png">
+                </button> 
+                <button id="box16" onclick="picInput(this)">
+                     <img  id="b16" src="img/pic.png">
+                </button>  
+                <button id="box17" onclick="picInput(this)">
+                      <img  id="b17" src="img/pic.png">
+                </button> 
+                <button id="box18" onclick="picInput(this)">
+                     <img  id="b18" src="img/pic.png">
+                </button>
+               <button id="box19" onclick="picInput(this)">
+                      <img  id="b19" src="img/pic.png">
+                </button> 
+                <button id="box20" onclick="picInput(this)">
+                     <img  id="b20" src="img/pic.png">
+                </button> 
+                <button id="box21" onclick="picInput(this)">
+                      <img  id="b21" src="img/pic.png">
+                </button> 
+                <button id="box22" onclick="picInput(this)">
+                     <img  id="b22" src="img/pic.png">
+                </button>  
+                <button id="box23" onclick="picInput(this)">
+                      <img  id="b23" src="img/pic.png">
+                </button> 
+                <button id="box24" onclick="picInput(this)">
+                     <img  id="b24" src="img/pic.png">
+                </button>
+                 <button id="box25" onclick="picInput(this)">
+                      <img  id="b25" src="img/pic.png">
+                </button>  
+                 <button id="box26" onclick="picInput(this)">
+                      <img  id="b26" src="img/pic.png">
+                </button>  
+                 <button id="box27" onclick="picInput(this)">
+                      <img  id="b27" src="img/pic.png">
+                </button>  
+                 <button id="box28" onclick="picInput(this)">
+                      <img  id="b28" src="img/pic.png">
+                </button> 
+        </div> 
+        <script> 
+            
+               let array=[1,2,3,4,5,6,7,1,2,3,4,5,6,7,1,2,3,4,5,6,7,1,2,3,4,5,6,7]; 
+               for(let i=array.length-1;i>=0;i--)
+               {
+                      const j=(Math.floor(Math.random()*(i+1)));
+                      [array[i],array[j]]=[array[j],array[i]];
+               }  
+               let vis=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];  
+               let block=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];  
+               let cnt=0; 
+               let pair={first:0,second:0,third:-1};   
+               let start=-1;
+               function picInput(e)
+               {
+                     let  id1=(e.id);   ///box   
+                     let newId;   
+                    if(id1.length==5)
+                    {
+                         newId=id1[3]+id1[4]; 
+                    } 
+                    else
+                    {
+                         newId=id1[3];
+                    }   
+                    if(id1!=start)
+                    { 
+                     if(block[newId-1]) return;
+                      start=id1;
+                     if(block[newId-1]!="block")
+                     {
+                     
+                    
+                     let s="b"+newId;    
+                     if(vis[newId-1]==0)
+                     {
+                   
+                     let path="img/pic"+array[cnt]+".png"; 
+                     document.getElementById(s).src=path;    
+                     pair.first=s;
+                     pair.second=path; 
+                     pair.third=newId;
+                     cnt++; 
+                     vis[newId-1]=path; 
+                     } 
+                     else 
+                     {
+                       
+                         document.getElementById(s).src=vis[newId-1];   
+                         if(pair.third!=-1 && pair.second==vis[newId-1])
+                         {      
+                                document.getElementById(s).src="img/pass.png";
+                                document.getElementById(pair.first).src="img/pass.png";
+                               
+                                block[newId-1]="block";
+                                block[pair.third-1]="block"; 
+                                pair.first=0;
+                                pair.second=0;  
+                                pair.third=-1;
+                              ///  console.log("sajib fuck");
+                         }  
+                         else 
+                         {
+                               pair.first=s;
+                               pair.second=path; 
+                               pair.third=newId;
+                         }
+                         
+                     }
+                     ///console.log(s);  
+                     if(block[newId-1]!="block") 
+                     {   
+                         setTimeout(()=>{
+                          document.getElementById(s).src="img/pic.png"; 
+                         },1000)   
+                               pair.first=s;
+                               pair.second=vis[newId-1]; 
+                               pair.third=newId; 
+                     }
+                    } 
+                   }
+                     
+               } 
+                  
+               
+                         
+                    
+               
+        </script>
+    </body>
+</html>
